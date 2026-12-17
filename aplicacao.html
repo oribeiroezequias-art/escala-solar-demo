@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Diagnóstico comercial para empresas de energia solar</title>
+    <meta
+      name="description"
+      content="De instalador a R$ 500 mil por mês com a Somos1. Diagnóstico da operação para donos de empresa de energia solar."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+
+    <script>
+      /* =====================================================================
+         CONFIGURAÇÃO DA PÁGINA: é só editar aqui.
+         - brandName: nome que aparece no topo e no título da aba.
+         - whatsappNumber: WhatsApp com DDI e DDD, só dígitos (ex.: "5551999998888").
+           Se preenchido, quem passa na régua vê o botão "Falar no WhatsApp agora"
+           com as respostas já escritas na mensagem.
+         - groupInviteUrl: link do grupo / aula para quem fica abaixo da régua.
+         - metaPixelId: ID do Pixel da Meta. Se preenchido, o Pixel é carregado
+           e recebe Lead (toda aplicação enviada) e LeadQualificado (só quem passa).
+         - heroImageUrl: foto de fundo da tela inicial (opcional).
+         - proofLine: prova social abaixo do subtítulo. Deixe "" para esconder.
+         - supabaseUrl: deixe vazio para usar o /config.js do CRM.
+         ===================================================================== */
+      window.LP_CONFIG = {
+        brandName: "",
+        whatsappNumber: "",
+        groupInviteUrl: "",
+        metaPixelId: "",
+        heroImageUrl: "",
+        proofLine: "R$\u00a0500\u00a0mil/mês no inverno. R$\u00a01\u00a0milhão no verão.",
+        supabaseUrl: "",
+      };
+    </script>
+    <!-- Configuração de runtime do CRM: define window._atomicCrmConfig.supabaseUrl -->
+    <script src="./config.js" defer></script>
+
+    <style>
+      :root {
+        --bg: #000000;
+        --blue: #1c7cff;
+        --navy: #031537;
+        --accent: #facc15;
+        --glow: rgba(250, 204, 21, 0.72);
+        --glow-soft: rgba(250, 204, 21, 0.1);
+        --nav-bg: rgba(3, 21, 55, 0.72);
+        --surface: rgba(3, 21, 55, 0.45);
+        --surface-hover: rgba(28, 124, 255, 0.18);
+        --btn-start: #ffe36b;
+        --btn-mid: #facc15;
+        --btn-end: #f59e0b;
+        --btn-text: #031537;
+        --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        --serif: "Bodoni Moda", Didot, Georgia, serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        font-family: var(--font);
+        color: #fff;
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* Fundo */
+      .bg,
+      .bg::before,
+      .bg::after {
+        position: fixed;
+        inset: 0;
+        content: "";
+        z-index: 0;
+      }
+      .bg {
+        background: #000;
+      }
+      .bg::before {
+        background: linear-gradient(
+          135deg,
+          rgba(28, 124, 255, 0.22) 0%,
+          rgba(3, 21, 55, 0.7) 42%,
+          rgba(250, 204, 21, 0.14) 100%
+        );
+      }
+      .bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.2) 0%,
+          rgba(0, 0, 0, 0.82) 100%
+        );
+      }
+      .bg.intro {
+        background-color: #000;
+        background-size: cover;
+        background-position: right center;
+        background-repeat: no-repeat;
+      }
+      .bg.intro::before {
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.94) 0%,
+          rgba(3, 21, 55, 0.82) 42%,
+          rgba(3, 21, 55, 0.22) 72%,
+          transparent 100%
+        );
+      }
+      .bg.intro::after {
+        background: radial-gradient(
+          600px 420px at 85% 10%,
+          rgba(28, 124, 255, 0.28),
+          transparent 70%
+        );
+      }
+
+      /* Foto da equipe (tela inicial). As máscaras em degradê fundem a foto
+         no fundo da página: o que fica transparente mostra o .bg por trás. */
+      .hero {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .bg:not(.intro) + .hero {
+        display: none;
+      }
+      /* Nas perguntas e no fim, a foto da equipe vira o fundo da página inteira,
+         escurecida em degradê para o texto continuar legível. */
+      .bg:not(.intro) {
+        background: #000 url("./img/equipe-mobile.jpg") 50% 30% / cover no-repeat;
+      }
+      .bg:not(.intro)::before {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.3) 0%,
+          rgba(3, 21, 55, 0.58) 38%,
+          rgba(3, 21, 55, 0.66) 62%,
+          rgba(0, 0, 0, 0.88) 100%
+        );
+      }
+      .bg:not(.intro)::after {
+        background: radial-gradient(
+          ellipse 90% 55% at 50% 50%,
+          rgba(0, 0, 0, 0.38),
+          transparent 75%
+        );
+      }
+      @media (min-width: 768px) {
+        .bg:not(.intro) {
+          background-image: url("./img/equipe-desktop.jpg");
+          background-position: 50% 40%;
+        }
+      }
+      .hero picture {
+        display: block;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: 42vh;
+        height: 42svh;
+        object-fit: cover;
+        object-position: 50% 100%;
+        -webkit-mask-image: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.55) 8%,
+          #000 18%,
+          #000 74%,
+          rgba(0, 0, 0, 0.45) 88%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.55) 8%,
+          #000 18%,
+          #000 74%,
+          rgba(0, 0, 0, 0.45) 88%,
+          transparent 100%
+        );
+      }
+
+      /* Progresso, marca e navegação */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        z-index: 50;
+      }
+      .progress div {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--blue), var(--blue), var(--accent));
+        box-shadow: 0 0 16px var(--glow);
+        transition: width 0.5s ease-out;
+      }
+      .brand {
+        position: fixed;
+        top: 22px;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .brand span {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+      .brand i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 14px var(--glow);
+      }
+      .nav {
+        position: fixed;
+        bottom: calc(24px + env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+      }
+      .nav button {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .nav button:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .nav button:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+      }
+      .nav .count {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: rgba(255, 255, 255, 0.55);
+        padding: 0 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .nav svg,
+      .btn-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Telas */
+      main {
+        position: relative;
+        z-index: 10;
+      }
+      .screen {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 112px 24px 128px;
+      }
+      .screen > div {
+        width: 100%;
+        max-width: 36rem;
+        animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .screen.back > div {
+        animation-name: fadeInBack;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateX(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeInBack {
+        from {
+          opacity: 0;
+          transform: translateX(-18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Intro */
+      .intro-screen {
+        align-items: flex-end;
+        padding-top: calc(42vh - 24px);
+        padding-top: calc(42svh - 24px);
+        padding-bottom: 28px;
+      }
+      .intro-screen > div {
+        max-width: 42rem;
+        text-align: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 20px;
+      }
+      .badge::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 0.98;
+        font-weight: 700;
+        letter-spacing: -0.055em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .intro-sub {
+        margin: 24px auto 0;
+        max-width: 36rem;
+        font-size: 15px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .proof {
+        margin: 18px auto 0;
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Pergunta */
+      .q-head {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .q-num {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+      .q-num em {
+        font-family: var(--serif);
+        font-size: 1.125rem;
+        letter-spacing: -0.025em;
+      }
+      .q-num b {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+      }
+      h2 {
+        font-size: 1.9rem;
+        line-height: 1.04;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .hint {
+        margin: 8px 0 0;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .input-line {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 0;
+        color: #fff;
+        font-size: 1.125rem;
+        padding: 12px 0;
+        outline: none;
+        text-align: center;
+        transition: border-color 0.3s ease;
+      }
+      .input-line:focus {
+        border-bottom-color: var(--accent);
+        box-shadow: 0 8px 22px -18px var(--glow);
+      }
+      .input-line::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .phone {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        padding-bottom: 4px;
+        transition: border-color 0.3s;
+      }
+      .phone:focus-within {
+        border-bottom-color: var(--accent);
+      }
+      .phone small {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.875rem;
+      }
+      .phone .input-line {
+        border: 0;
+        box-shadow: none;
+        flex: 1;
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+        max-width: 32rem;
+        margin: 0 auto;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        text-align: left;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--surface);
+        color: rgba(255, 255, 255, 0.85);
+        padding: 16px 20px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .option:hover {
+        border-color: var(--accent);
+        background: var(--surface-hover);
+      }
+      .option[aria-checked="true"] {
+        color: #fff;
+        border-color: var(--accent);
+        background: var(--surface-hover);
+        box-shadow:
+          0 0 0 1px var(--glow-soft),
+          0 10px 30px -15px var(--glow);
+      }
+      .option .key {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .option[aria-checked="true"] .key {
+        border: 0;
+        color: #fff;
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue) 48%, var(--accent) 100%);
+      }
+      .error {
+        margin: 12px 0 0;
+        font-size: 0.875rem;
+        color: #fca5a5;
+        text-align: center;
+      }
+      .error:empty {
+        display: none;
+      }
+      .actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        background: linear-gradient(
+          110deg,
+          var(--btn-start) 0%,
+          var(--btn-mid) 46%,
+          var(--btn-end) 100%
+        );
+        color: var(--btn-text);
+        padding: 16px 24px 16px 28px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow:
+          0 16px 44px -14px var(--glow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 0 0 1px var(--glow-soft);
+        transition:
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.25s ease;
+      }
+      .btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .btn-arrow {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(3, 21, 55, 0.9);
+        color: var(--accent);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .btn:hover:not(:disabled) .btn-arrow {
+        transform: translateX(4px);
+      }
+      .consent {
+        margin: 16px auto 0;
+        max-width: 30rem;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .hp {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      /* Envio e fim */
+      .spinner {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .center {
+        text-align: center;
+      }
+      .center p {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.65;
+        font-size: 1rem;
+        margin: 16px auto 0;
+        max-width: 34rem;
+      }
+      .check {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue) 48%, var(--accent) 100%);
+        box-shadow: 0 0 40px -6px var(--glow);
+      }
+      .check svg {
+        width: 32px;
+        height: 32px;
+      }
+      .end-title {
+        font-size: 1.9rem;
+        line-height: 1.1;
+      }
+
+      @media (min-width: 768px) {
+        h1 {
+          font-size: 3.9rem;
+        }
+        h2 {
+          font-size: 2.35rem;
+        }
+        .end-title {
+          font-size: 2.5rem;
+        }
+        .intro-screen {
+          align-items: center;
+          justify-content: flex-start;
+          padding: 0 64px;
+        }
+        .intro-screen > div {
+          text-align: left;
+        }
+        .intro-sub,
+        .proof {
+          margin-left: 0;
+        }
+        .bg.intro::before {
+          background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(3, 21, 55, 0.76) 38%,
+            rgba(3, 21, 55, 0.2) 66%,
+            transparent 86%
+          );
+        }
+        .option {
+          font-size: 16px;
+        }
+        .intro-sub {
+          font-size: 16px;
+        }
+        .nav {
+          bottom: 32px;
+        }
+      }
+      /* Tablet: foto horizontal em cima, texto embaixo. */
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .hero img {
+          height: auto;
+          aspect-ratio: 16 / 9;
+          max-height: 60svh;
+          object-position: 50% 50%;
+        }
+        .intro-screen {
+          align-items: center;
+          padding: calc(min(56.25vw, 60svh) - 40px) 64px 56px;
+        }
+      }
+      @media (min-width: 1024px) {
+        h1 {
+          font-size: 4.55rem;
+        }
+        .intro-screen {
+          padding: 0 96px;
+        }
+        /* Desktop: foto à direita, fundida no fundo pela esquerda, por cima e por baixo. */
+        :root {
+          --hero-w: 52vw;
+        }
+        .hero {
+          height: 100vh;
+          height: 100svh;
+        }
+        .hero picture {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: var(--hero-w);
+          max-height: 100%;
+          aspect-ratio: 4 / 3;
+          -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%);
+        }
+        .hero img {
+          height: 100%;
+          object-position: 30% 50%;
+          -webkit-mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.6) 10%,
+            #000 22%,
+            #000 80%,
+            rgba(0, 0, 0, 0.5) 91%,
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.6) 10%,
+            #000 22%,
+            #000 80%,
+            rgba(0, 0, 0, 0.5) 91%,
+            transparent 100%
+          );
+        }
+        .intro-screen h1 {
+          font-size: clamp(2.5rem, 3.6vw, 4.4rem);
+        }
+        .intro-screen > div {
+          max-width: min(40rem, calc(100vw - 0.92 * var(--hero-w) - 120px));
+        }
+      }
+      @media (min-width: 1280px) {
+        :root {
+          --hero-w: 58vw;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* Abertura no estilo da assessoriaalavanca.com: foto da equipe em tela
+         cheia, degradê escuro por cima, texto à esquerda e títulos menores. */
+      .hero {
+        position: fixed;
+        inset: 0;
+        height: 100vh;
+        height: 100svh;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.35) 0%,
+          transparent 18%,
+          transparent 34%,
+          rgba(3, 12, 30, 0.82) 56%,
+          #000 78%
+        );
+      }
+      .hero picture {
+        position: absolute;
+        top: -22vh;
+        top: -22svh;
+        left: 0;
+        right: 0;
+        height: 72vh;
+        height: 72svh;
+      }
+      .hero img {
+        height: 100%;
+        object-position: 50% 35%;
+        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+      }
+      .intro-screen,
+      .intro-screen > div {
+        text-align: left;
+      }
+      .intro-screen {
+        padding-top: calc(38vh - 24px);
+        padding-top: calc(38svh - 24px);
+      }
+      .intro-screen > div {
+        max-width: 34rem;
+      }
+      .intro-screen .intro-sub,
+      .intro-screen .proof {
+        margin-left: 0;
+      }
+      .intro-screen h1 {
+        font-size: 30px;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+      .intro-screen .badge {
+        margin-bottom: 14px;
+        font-size: 10px;
+      }
+      .intro-screen .intro-sub {
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .intro-screen .proof {
+        margin-top: 12px;
+      }
+      /* Tela larga: a equipe inteira aparece, sem texto nem sombra por cima.
+         Na foto (1920 x 1080) as pessoas vão de 17% a 82% da largura e começam
+         a 32% da altura. --equipe-x é onde a primeira pessoa começa na tela: o
+         texto termina antes disso e só o escritório vazio se funde no fundo. */
+      @media (min-width: 768px), (min-width: 520px) and (orientation: portrait) {
+        :root {
+          --equipe-x: 42vw;
+          --foto-w: 87.5vw;
+          --texto-x: clamp(32px, 5vw, 96px);
+        }
+        .hero {
+          overflow: hidden;
+        }
+        .hero::after {
+          background: none;
+        }
+        .hero picture {
+          inset: auto auto 0 calc(var(--equipe-x) - 0.172 * var(--foto-w));
+          width: var(--foto-w);
+          height: auto;
+          max-height: none;
+          aspect-ratio: 16 / 9;
+          transform: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.3) 12%, #000 17%);
+          mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.3) 12%, #000 17%);
+        }
+        .hero img {
+          width: 100%;
+          height: 100%;
+          max-height: none;
+          aspect-ratio: auto;
+          object-position: 50% 50%;
+          -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+        }
+        .intro-screen {
+          align-items: center;
+          justify-content: flex-start;
+          padding: 0 var(--texto-x);
+        }
+        .intro-screen > div {
+          max-width: calc(var(--equipe-x) - var(--texto-x) - 24px);
+        }
+        .intro-screen h1 {
+          font-size: clamp(1.6rem, 2.9vw, 3.6rem);
+        }
+        .intro-screen .intro-sub {
+          font-size: clamp(14px, 1.15vw, 18px);
+          max-width: max(30vw, 270px);
+        }
+      }
+      /* Tablet em pé e janela estreita: foto inteira em cima, texto embaixo. */
+      @media (min-width: 520px) and (orientation: portrait) {
+        .hero picture {
+          inset: 0 0 auto 0;
+          width: 100%;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+        .hero img {
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+        .intro-screen {
+          align-items: flex-start;
+          padding: calc(56.25vw + 28px) clamp(32px, 8vw, 64px) 24px;
+        }
+        .intro-screen > div {
+          max-width: 40rem;
+        }
+        .intro-screen h1 {
+          font-size: clamp(1.7rem, 5vw, 2.6rem);
+        }
+        .intro-screen .intro-sub {
+          font-size: clamp(15px, 2.2vw, 17px);
+          max-width: 34rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg intro" id="bg" aria-hidden="true"></div>
+    <!-- Foto da equipe: só na tela inicial (some quando .bg perde a classe intro). -->
+    <div class="hero">
+      <picture>
+        <source media="(min-width: 768px), (min-width: 520px) and (orientation: portrait)" srcset="./img/equipe-desktop.jpg" width="1920" height="1080" />
+        <img
+          src="./img/equipe-mobile.jpg"
+          width="900"
+          height="1200"
+          alt="Equipe da Somos1 no escritório"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progress"></div></div>
+    <div class="brand"><span><i></i><span data-brand></span></span></div>
+
+    <main id="app"></main>
+
+    <!-- Campo armadilha para robôs: pessoas não veem nem preenchem. -->
+    <div class="hp" aria-hidden="true">
+      <label for="website">Não preencha este campo</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <nav class="nav" id="nav" hidden>
+      <button type="button" id="nav-back" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <span class="count" id="nav-count"></span>
+      <button type="button" id="nav-next" aria-label="Avançar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </button>
+    </nav>
+
+    <noscript>
+      <p style="position: relative; z-index: 20; padding: 120px 24px; text-align: center">
+        Para enviar a aplicação, ative o JavaScript no seu navegador.
+      </p>
+    </noscript>
+
+    <script>
+      (function () {
+        "use strict";
+        var cfg = window.LP_CONFIG || {};
+        var brand = cfg.brandName || "";
+        var MIN_BUDGET = 1500;
+
+        document.querySelectorAll("[data-brand]").forEach(function (el) {
+          el.textContent = brand;
+        });
+        if (!brand) {
+          var brandBar = document.querySelector(".brand");
+          if (brandBar) brandBar.style.display = "none";
+        }
+        if (brand) {
+          document.title =
+            "Diagnóstico comercial para empresas de energia solar | " + brand;
+        }
+        if (cfg.heroImageUrl) {
+          document.getElementById("bg").style.backgroundImage =
+            "url(" + JSON.stringify(String(cfg.heroImageUrl)) + ")";
+        }
+
+        // ---------- Pixel da Meta (só se configurado) ----------
+        if (cfg.metaPixelId && typeof window.fbq !== "function") {
+          /* eslint-disable */
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+          window.fbq("init", String(cfg.metaPixelId));
+          window.fbq("track", "PageView");
+        }
+
+        // ---------- UTMs e página de entrada (primeiro toque da sessão) ----------
+        // Guardadas no sessionStorage na primeira visita da sessão e nunca
+        // sobrescritas: se a pessoa navegar ou recarregar, a origem do anúncio
+        // não se perde. Se a primeira visita não tinha UTMs, a primeira visita
+        // com UTMs da mesma sessão é usada.
+        var TRACKING = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+        var params = new URLSearchParams(window.location.search);
+        var tracking = {};
+        try {
+          tracking = JSON.parse(sessionStorage.getItem("aplicacao_tracking") || "{}") || {};
+        } catch (e) {
+          tracking = {};
+        }
+        var hasTracking = TRACKING.some(function (k) { return tracking[k]; });
+        if (!hasTracking && TRACKING.some(function (k) { return params.get(k); })) {
+          TRACKING.forEach(function (k) {
+            if (params.get(k)) tracking[k] = params.get(k).slice(0, 200);
+          });
+        }
+        if (!tracking.first_page) tracking.first_page = window.location.pathname.slice(0, 200);
+        try {
+          sessionStorage.setItem("aplicacao_tracking", JSON.stringify(tracking));
+        } catch (e) {
+          /* modo anônimo: ignora */
+        }
+
+        // ---------- Métricas do funil (tabela lp_events do CRM) ----------
+        // Melhor esforço: cada carregamento da página ganha um id aleatório e
+        // os eventos (view, start, step, complete) vão direto para a API do
+        // Supabase. Qualquer falha é ignorada e nunca trava o formulário.
+        // O /config.js é carregado com defer, então os eventos ficam na fila
+        // até o DOMContentLoaded.
+        var lpSession = (function () {
+          try {
+            if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+          } catch (e) {
+            /* sem crypto: usa o fallback */
+          }
+          return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
+        })();
+        var lpQueue = [];
+        var lpStarted = false;
+
+        function lpText(v) {
+          return v ? String(v).slice(0, 100) : null;
+        }
+
+        function lpSend(row) {
+          try {
+            var runtime = window._atomicCrmConfig || {};
+            var base = String(cfg.supabaseUrl || runtime.supabaseUrl || "").replace(/\/+$/, "");
+            var key = String(cfg.supabasePublishableKey || runtime.supabasePublishableKey || "");
+            if (!base || !key || typeof fetch !== "function") return;
+            fetch(base + "/rest/v1/lp_events", {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                apikey: key,
+                Authorization: "Bearer " + key,
+                "Content-Type": "application/json",
+                Prefer: "return=minimal",
+              },
+              body: JSON.stringify(row),
+            }).catch(function () {
+              /* ignora */
+            });
+          } catch (e) {
+            /* ignora */
+          }
+        }
+
+        function lpTrack(event, stepKey, stepIndex) {
+          try {
+            var row = {
+              session_id: lpSession,
+              event: event,
+              step_key: stepKey || null,
+              step_index: typeof stepIndex === "number" ? stepIndex : null,
+              utm_source: lpText(tracking.utm_source),
+              utm_medium: lpText(tracking.utm_medium),
+              utm_campaign: lpText(tracking.utm_campaign),
+              utm_content: lpText(tracking.utm_content),
+              page: lpText(window.location.pathname),
+            };
+            if (lpQueue) lpQueue.push(row);
+            else lpSend(row);
+          } catch (e) {
+            /* ignora */
+          }
+        }
+
+        function lpFlush() {
+          var queued = lpQueue || [];
+          lpQueue = null;
+          queued.forEach(lpSend);
+        }
+
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lpFlush);
+        else lpFlush();
+        lpTrack("view");
+
+        // ---------- Passos (copy do funil de aplicação original) ----------
+        var REVENUE = [
+          ["ate_30k", "Até R$ 30 mil"],
+          ["30k_60k", "R$ 30 mil a R$ 60 mil"],
+          ["60k_100k", "R$ 60 mil a R$ 100 mil"],
+          ["100k_300k", "R$ 100 mil a R$ 300 mil"],
+          ["300k_mais", "Acima de R$ 300 mil"],
+        ];
+        var STEPS = [
+          {
+            key: "intro",
+            type: "intro",
+            badge: "Aplicação para donos de empresa solar",
+            title: "Vou diagnosticar sua operação e ajudar sua empresa solar a faturar mais todo mês",
+            subtitle:
+              "Eu era instalador e achava que bastava fazer serviço bem feito. O que destravou a Somos1 foi montar o comercial. Hoje 25 pessoas tocam a operação e eu saí do dia a dia.",
+            cta: "Quero meu diagnóstico",
+          },
+          {
+            key: "nome",
+            type: "text",
+            title: "Como podemos te chamar?",
+            placeholder: "Seu nome",
+            autocomplete: "name",
+            validate: function (v) {
+              return /\p{L}{2,}/u.test(v.trim()) ? "" : "Informe seu nome";
+            },
+          },
+          {
+            key: "whatsapp",
+            type: "tel",
+            title: "Qual WhatsApp você usa para falar sobre novos projetos?",
+            subtitle: "Se sua aplicação fizer sentido, eu te chamo por aqui. Sem mensagens desnecessárias.",
+            validate: function (v) {
+              var d = digits(v);
+              return d.length === 10 || d.length === 11 ? "" : "Informe um WhatsApp válido com DDD";
+            },
+          },
+          {
+            key: "cargo",
+            type: "choice",
+            title: "Você é dono ou sócio de uma empresa de energia solar?",
+            options: [
+              ["dono", "Sim, sou dono ou sócio"],
+              ["Trabalho na empresa, mas não sou dono", "Trabalho na empresa, mas não sou dono"],
+              ["Ainda não tenho, quero abrir", "Ainda não tenho, quero abrir"],
+              ["Quero energia solar pra minha casa/empresa", "Quero energia solar pra minha casa/empresa"],
+            ],
+          },
+          {
+            key: "faturamento",
+            type: "choice",
+            title: "Em qual faixa de faturamento mensal sua empresa está hoje?",
+            subtitle: "Isso ajuda a calibrar o diagnóstico para o tamanho da sua operação.",
+            options: REVENUE,
+          },
+          {
+            key: "desafio",
+            type: "choice",
+            title: "Onde você sente que sua empresa mais perde venda hoje?",
+            subtitle: "Não é só sobre anúncio. Queremos entender o caminho do lead até o fechamento.",
+            options: [
+              ["Não tenho entrada previsível de oportunidades", "Não tenho entrada previsível de oportunidades"],
+              ["Recebo contatos, mas poucos viram proposta", "Recebo contatos, mas poucos viram proposta"],
+              ["Faço proposta, mas fecho poucas vendas", "Faço proposta, mas fecho poucas vendas"],
+              ["Meu atendimento comercial perde velocidade", "Meu atendimento comercial perde velocidade"],
+              ["Não sei exatamente onde está o vazamento", "Não sei exatamente onde está o vazamento"],
+            ],
+          },
+          {
+            // Pergunta adicionada para a régua do CRM (verba mensal de anúncio).
+            key: "verba_midia",
+            type: "choice",
+            submit: true,
+            title:
+              "Última: para dobrar o número de projetos que você fecha hoje, quanto teria disposição de investir por mês em anúncios?",
+            subtitle:
+              "Só a verba que vai para Meta e Google. Não é compromisso. É só para o diagnóstico chegar com o plano do tamanho certo para sua empresa.",
+            cta: "Enviar respostas",
+            options: [
+              ["Não tenho nada para investir", "Não tenho nada para investir", 0],
+              ["Acima de R$ 6.000 por mês", "Acima de R$ 6.000 por mês", 6000],
+              ["R$ 3.000 a R$ 6.000 por mês", "R$ 3.000 a R$ 6.000 por mês", 3000],
+              ["R$ 1.500 a R$ 3.000 por mês", "R$ 1.500 a R$ 3.000 por mês", 1500],
+              ["Menos de R$ 1.500 por mês", "Menos de R$ 1.500 por mês", 0],
+            ],
+          },
+        ];
+        var QUESTIONS = STEPS.filter(function (s) { return s.type !== "intro"; });
+
+        var answers = { nome: "", whatsapp: "" };
+        var current = 0;
+        var direction = "forward";
+        var sending = false;
+        var app = document.getElementById("app");
+        var nav = document.getElementById("nav");
+        var navBack = document.getElementById("nav-back");
+        var navNext = document.getElementById("nav-next");
+        var navCount = document.getElementById("nav-count");
+        var bg = document.getElementById("bg");
+        var progress = document.getElementById("progress");
+
+        function digits(v) {
+          return String(v || "").replace(/\D/g, "");
+        }
+        function formatPhone(v) {
+          var d = digits(v);
+          if (d.indexOf("55") === 0 && (d.length === 12 || d.length === 13)) d = d.slice(2);
+          d = d.slice(0, 11);
+          if (d.length <= 2) return d.length ? "(" + d : "";
+          if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+          if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+          return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+        }
+        function el(tag, attrs, children) {
+          var node = document.createElement(tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            if (k === "text") node.textContent = attrs[k];
+            else if (k === "class") node.className = attrs[k];
+            else node.setAttribute(k, attrs[k]);
+          });
+          (children || []).forEach(function (c) {
+            if (c) node.appendChild(c);
+          });
+          return node;
+        }
+        function arrowIcon(check) {
+          var span = el("span", { class: "btn-arrow", "aria-hidden": "true" });
+          span.innerHTML = check
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+          return span;
+        }
+        function button(label, onClick, check) {
+          var b = el("button", { type: "button", class: "btn" }, [
+            document.createTextNode(label),
+            arrowIcon(check),
+          ]);
+          b.addEventListener("click", onClick);
+          return b;
+        }
+
+        // ---------- Validação ----------
+        function stepError(step) {
+          if (step.validate) return step.validate(answers[step.key] || "");
+          if (step.type === "choice") return answers[step.key] ? "" : "Selecione uma opção";
+          return "";
+        }
+
+        // ---------- Renderização ----------
+        function render() {
+          var step = STEPS[current];
+          var qIndex = QUESTIONS.indexOf(step);
+          bg.className = "bg" + (step.type === "intro" ? " intro" : "");
+          progress.style.width = step.type === "intro" ? "0%" : Math.round(((qIndex + 1) / (QUESTIONS.length + 1)) * 100) + "%";
+          nav.hidden = step.type === "intro" || !!step.submit;
+          navBack.disabled = false;
+          navCount.textContent = pad(qIndex + 1) + " / " + pad(QUESTIONS.length);
+          navNext.disabled = !!stepError(step) || !!step.submit;
+
+          var section = el("section", { class: "screen" + (step.type === "intro" ? " intro-screen" : "") + (direction === "back" ? " back" : "") });
+          var wrap = el("div");
+          section.appendChild(wrap);
+
+          if (step.type === "intro") {
+            wrap.appendChild(el("span", { class: "badge", text: step.badge }));
+            wrap.appendChild(el("h1", { text: step.title }));
+            wrap.appendChild(el("p", { class: "intro-sub", text: step.subtitle }));
+            if (cfg.proofLine) wrap.appendChild(el("p", { class: "proof", text: cfg.proofLine }));
+            var start = button(step.cta, next);
+            start.style.marginTop = "32px";
+            wrap.appendChild(start);
+          } else {
+            wrap.appendChild(header(step, qIndex));
+            var errorBox = el("p", { class: "error", role: "alert", id: "erro" });
+            var body = renderBody(step, errorBox);
+            wrap.appendChild(body);
+            wrap.appendChild(errorBox);
+            if (step.type !== "choice" || step.submit) {
+              var actions = el("div", { class: "actions" });
+              actions.appendChild(button(step.submit ? step.cta : "Avançar", next, step.submit));
+              wrap.appendChild(actions);
+            }
+            if (step.submit) {
+              wrap.appendChild(el("p", {
+                class: "consent",
+                text: "Ao enviar, você autoriza " + (brand || "a gente") + " a falar com você pelo WhatsApp sobre o diagnóstico e a guardar estas respostas para isso, conforme a LGPD.",
+              }));
+            }
+          }
+
+          app.innerHTML = "";
+          app.appendChild(section);
+          var focusable = app.querySelector("input, select");
+          if (focusable && window.matchMedia("(pointer: fine)").matches) focusable.focus();
+          window.scrollTo(0, 0);
+          if (step.type !== "intro") lpTrack("step", step.key, current);
+        }
+
+        function pad(n) {
+          return String(Math.max(1, n)).padStart(2, "0");
+        }
+
+        function header(step, qIndex) {
+          var head = el("div", { class: "q-head" });
+          var num = el("div", { class: "q-num" }, [
+            el("em", { text: "Pergunta" }),
+            el("b", { text: pad(qIndex + 1) + " / " + pad(QUESTIONS.length) }),
+          ]);
+          head.appendChild(num);
+          head.appendChild(el("h2", { text: step.title, id: "q-title" }));
+          if (step.subtitle) head.appendChild(el("p", { class: "hint", text: step.subtitle }));
+          return head;
+        }
+
+        function bindInput(input, key, format) {
+          input.value = answers[key] || "";
+          input.addEventListener("input", function () {
+            if (format) input.value = format(input.value);
+            answers[key] = input.value;
+            document.getElementById("erro").textContent = "";
+            navNext.disabled = !!stepError(STEPS[current]);
+          });
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              next();
+            }
+          });
+        }
+
+        function renderBody(step) {
+          if (step.type === "text") {
+            var input = el("input", { type: "text", class: "input-line", placeholder: step.placeholder, autocomplete: step.autocomplete, "aria-labelledby": "q-title", maxlength: "120", autocapitalize: "words" });
+            bindInput(input, step.key);
+            return input;
+          }
+          if (step.type === "tel") {
+            var tel = el("input", { type: "tel", class: "input-line", placeholder: "(00) 00000-0000", autocomplete: "tel", inputmode: "tel", "aria-labelledby": "q-title" });
+            bindInput(tel, step.key, formatPhone);
+            return el("div", { class: "phone" }, [el("small", { text: "+55" }), tel]);
+          }
+          // choice
+          var list = el("div", { class: "options", role: "radiogroup", "aria-labelledby": "q-title" });
+          step.options.forEach(function (opt, i) {
+            var selected = answers[step.key] === opt[0];
+            var b = el("button", { type: "button", class: "option", role: "radio", "aria-checked": selected ? "true" : "false" }, [
+              el("span", { class: "key", text: String.fromCharCode(65 + i) }),
+              el("span", { text: opt[1] }),
+            ]);
+            b.addEventListener("click", function () {
+              pick(step, opt[0]);
+            });
+            list.appendChild(b);
+          });
+          return list;
+        }
+
+        function pick(step, value) {
+          answers[step.key] = value;
+          app.querySelectorAll(".option").forEach(function (b, i) {
+            b.setAttribute("aria-checked", step.options[i][0] === value ? "true" : "false");
+          });
+          document.getElementById("erro").textContent = "";
+          if (step.submit) {
+            navNext.disabled = true;
+            return;
+          }
+          navNext.disabled = false;
+          setTimeout(next, 260);
+        }
+
+        function next() {
+          var step = STEPS[current];
+          var error = stepError(step);
+          if (error) {
+            var box = document.getElementById("erro");
+            if (box) box.textContent = error;
+            return;
+          }
+          if (step.submit) return submit();
+          if (step.type === "intro" && !lpStarted) {
+            lpStarted = true;
+            lpTrack("start");
+          }
+          direction = "forward";
+          current = Math.min(current + 1, STEPS.length - 1);
+          render();
+        }
+
+        function back() {
+          if (current === 0 || sending) return;
+          direction = "back";
+          current -= 1;
+          render();
+        }
+
+        navBack.addEventListener("click", back);
+        navNext.addEventListener("click", next);
+        document.addEventListener("keydown", function (e) {
+          var step = STEPS[current];
+          var tag = (e.target && e.target.tagName) || "";
+          if (!step || sending) return;
+          if (step.type === "intro") {
+            if (e.key === "Enter" && tag !== "BUTTON") next();
+            return;
+          }
+          if (step.type === "choice" && tag !== "INPUT" && /^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) {
+            var i = e.key.toUpperCase().charCodeAt(0) - 65;
+            if (step.options[i]) pick(step, step.options[i][0]);
+          } else if (e.key === "Enter" && tag !== "INPUT" && tag !== "BUTTON" && tag !== "SELECT") {
+            next();
+          }
+        });
+
+        // ---------- Régua (o servidor decide; isto é só reserva) ----------
+        function localQualification() {
+          var budgetOpt = STEPS[STEPS.length - 1].options.filter(function (o) {
+            return o[0] === answers.verba_midia;
+          })[0];
+          return answers.cargo === "dono" && budgetOpt && budgetOpt[2] >= MIN_BUDGET;
+        }
+
+        function endpoint() {
+          var runtime = window._atomicCrmConfig || {};
+          var base = String(cfg.supabaseUrl || runtime.supabaseUrl || "").replace(/\/+$/, "");
+          return base ? base + "/functions/v1/capture_lead" : "";
+        }
+
+        function labelOf(key) {
+          var step = STEPS.filter(function (s) { return s.key === key; })[0];
+          var opt = step && step.options.filter(function (o) { return o[0] === answers[key]; })[0];
+          return opt ? opt[1] : "";
+        }
+
+        function trackCompletion(qualified, eventId) {
+          // Lead sai em TODA aplicação enviada, passe ou não na régua.
+          // LeadQualificado sai só para quem passa. Nunca condicione o Lead à régua.
+          var params = {
+            faturamento: answers.faturamento,
+            cargo: answers.cargo,
+            verba_midia: answers.verba_midia,
+            is_qualified_lead: qualified,
+          };
+          try {
+            if (typeof window.fbq === "function") {
+              window.fbq("track", "Lead", params, { eventID: eventId });
+              if (qualified) window.fbq("trackCustom", "LeadQualificado", params, { eventID: eventId + "-q" });
+            }
+          } catch (e) {
+            /* ignora */
+          }
+          try {
+            if (Array.isArray(window.dataLayer)) {
+              window.dataLayer.push(Object.assign({ event: "lead_submit", event_id: eventId }, params));
+              if (qualified) window.dataLayer.push(Object.assign({ event: "lead_qualificado", event_id: eventId }, params));
+            }
+          } catch (e) {
+            /* ignora */
+          }
+        }
+
+        function screen(children) {
+          nav.hidden = true;
+          bg.className = "bg";
+          var section = el("section", { class: "screen" });
+          section.appendChild(el("div", { class: "center" }, children));
+          app.innerHTML = "";
+          app.appendChild(section);
+          window.scrollTo(0, 0);
+        }
+
+        function checkIcon() {
+          var c = el("div", { class: "check", "aria-hidden": "true" });
+          c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>';
+          return c;
+        }
+
+        function linkButton(label, href) {
+          var a = el("a", { class: "btn", href: href, target: "_blank", rel: "noopener noreferrer" }, [
+            document.createTextNode(label),
+            arrowIcon(false),
+          ]);
+          a.style.marginTop = "32px";
+          return a;
+        }
+
+        function showEnd(qualified) {
+          progress.style.width = "100%";
+          var firstName = answers.nome.trim().split(/\s+/)[0];
+          firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+          var number = digits(cfg.whatsappNumber);
+          if (qualified) {
+            var msg = [
+              "Oi, Ezequias! Acabei de enviar a aplicação para o diagnóstico.",
+              "",
+              "Nome: " + answers.nome.trim(),
+              "Faturamento: " + labelOf("faturamento"),
+              "Onde mais perco venda: " + labelOf("desafio"),
+              "Verba para anúncios: " + labelOf("verba_midia"),
+            ].join("\n");
+            screen([
+              checkIcon(),
+              el("h2", { class: "end-title", text: "Aplicação aprovada" }),
+              el("p", {
+                text: number
+                  ? firstName + ", sua empresa está no perfil do diagnóstico. Me chama no WhatsApp agora para a gente marcar o horário. Suas respostas já vão escritas na mensagem."
+                  : firstName + ", sua empresa está no perfil do diagnóstico. Eu te chamo no WhatsApp que você informou para a gente marcar o horário.",
+              }),
+              number ? linkButton("Falar no WhatsApp agora", "https://wa.me/" + number + "?text=" + encodeURIComponent(msg)) : null,
+            ]);
+          } else {
+            screen([
+              checkIcon(),
+              el("h2", { class: "end-title", text: "Obrigado pelas respostas, " + firstName }),
+              el("p", {
+                text: "Pelo que você contou, o diagnóstico ainda não é o próximo passo para a sua empresa. Ele rende mais quando quem decide está na conversa e já existe verba para anúncio a partir de R$ 1.500 por mês.",
+              }),
+              cfg.groupInviteUrl
+                ? el("p", { text: "Enquanto isso, entra no grupo onde eu compartilho conteúdo e aulas para donos de empresa solar." })
+                : null,
+              cfg.groupInviteUrl ? linkButton("Entrar no grupo", cfg.groupInviteUrl) : null,
+            ]);
+          }
+        }
+
+        function submit() {
+          if (sending) return;
+          var url = endpoint();
+          if (!url) {
+            document.getElementById("erro").textContent = "Formulário ainda não configurado. Tente novamente mais tarde.";
+            return;
+          }
+          sending = true;
+          var payload = {
+            nome: answers.nome.trim(),
+            whatsapp: digits(answers.whatsapp),
+            cargo: answers.cargo,
+            faturamento: answers.faturamento,
+            desafio: answers.desafio,
+            verba_midia: answers.verba_midia,
+            consentimento: true,
+            website: document.getElementById("website").value,
+            page_url: window.location.origin + window.location.pathname,
+          };
+          Object.keys(tracking).forEach(function (k) {
+            payload[k] = tracking[k];
+          });
+          var eventId = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
+
+          screen([el("div", { class: "spinner", "aria-hidden": "true" }), el("p", { text: "Enviando suas respostas..." })]);
+
+          var controller = typeof AbortController === "function" ? new AbortController() : null;
+          var timer = setTimeout(function () {
+            if (controller) controller.abort();
+          }, 15000);
+
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined,
+          })
+            .then(function (res) {
+              return res
+                .json()
+                .catch(function () {
+                  return {};
+                })
+                .then(function (data) {
+                  if (!res.ok || data.ok === false) throw new Error(data.message || "erro");
+                  return data;
+                });
+            })
+            .then(function (data) {
+              var qualified = typeof data.qualified === "boolean" ? data.qualified : localQualification();
+              trackCompletion(qualified, eventId);
+              lpTrack("complete");
+              showEnd(qualified);
+            })
+            .catch(function () {
+              sending = false;
+              render();
+              document.getElementById("erro").textContent =
+                "Não conseguimos enviar agora. Confira sua conexão e tente de novo.";
+            })
+            .then(function () {
+              clearTimeout(timer);
+            });
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
